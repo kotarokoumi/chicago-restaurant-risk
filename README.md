@@ -96,9 +96,9 @@ flowchart LR
 
 **Grouped explanations.** SHAP contributions are summed into themes (violation history, previous outcomes, recent adverse inspection, complaints, inspection timing, establishment profile), so overlapping features net out and explanations stay stable.
 
-**Weekly, not daily, refresh.** Each refresh commits about 2–3 MB of data. Weekly keeps repository growth manageable without meaningful staleness, since restaurants are inspected about once a year. The model is not retrained automatically: retraining is a deliberate, evaluated step.
+**Weekly refresh.** Each refresh commits about 2–3 MB of data. Weekly keeps repository growth manageable without meaningful staleness, since restaurants are inspected about once a year. The model is not retrained automatically: retraining is a deliberate, evaluated step.
 
-**DuckDB over PostgreSQL.** This is an analytical workload (bulk loads, large queries, one writer), so an in-process database keeps the pipeline simple and deployable, with portable SQL if a server database is ever needed.
+**DuckDB.** This is an analytical workload, so an in-process database keeps the pipeline simple and deployable.
 
 ---
 
