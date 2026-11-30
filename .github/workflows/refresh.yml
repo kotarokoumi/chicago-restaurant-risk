@@ -1,0 +1,56 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "00 8 * * 1"  # Mondays at 8:00 AM UTC (2:00 AM Chicago)
+  workflow_dispatch:        
+
+permissions:
+  contents: write           
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore database from previous run
+        uses: actions/cache/restore@v4
+        with:
+          path: data/warehouse.duckdb
+          key: warehouse-${{ github.run_id }}
+          restore-keys: warehouse-
+
+      - name: Run pipeline
+        env:
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: python -m src.pipeline
+
+      - name: Save database for next run
+        uses: actions/cache/save@v4
+        with:
+          path: data/warehouse.duckdb
+          key: warehouse-${{ github.run_id }}
+
+      - name: Commit updated app data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app_data
+          if git diff --staged --quiet; then
+            echo "No changes to app data."
+          else
+            git commit -m "Data refresh: $(date -u +%Y-%m-%d)"
+            git push
+          fi
