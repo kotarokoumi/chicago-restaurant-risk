@@ -1,0 +1,174 @@
+{
+  "selected_model": "logistic_regression",
+  "xgboost_best_depth": 3,
+  "results": {
+    "validate": {
+      "baseline_constant": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.23533344476015378,
+        "brier": 0.18064461923768693,
+        "log_loss": 0.5474757842209332,
+        "top10_fail_rate": 0.22742474916387959,
+        "top10_lift": 0.9663936606871388,
+        "mean_predicted": 0.2616584271953519,
+        "actual_fail_rate": 0.23533344476015378
+      },
+      "baseline_history_rule": {
+        "roc_auc": 0.5843591654247392,
+        "pr_auc": 0.29169162997710385,
+        "brier": 0.1937345618389652,
+        "log_loss": 1.3620986032266065,
+        "top10_fail_rate": 0.35785953177257523,
+        "top10_lift": 1.5206488484341745,
+        "mean_predicted": 0.17721674336310414,
+        "actual_fail_rate": 0.23533344476015378
+      },
+      "logistic_regression": {
+        "roc_auc": 0.6502313089915548,
+        "pr_auc": 0.3470458150525504,
+        "brier": 0.17178729802654286,
+        "log_loss": 0.5224186898395728,
+        "top10_fail_rate": 0.4230769230769231,
+        "top10_lift": 1.7977764423076923,
+        "mean_predicted": 0.24055695160313467,
+        "actual_fail_rate": 0.23533344476015378
+      },
+      "xgboost_depth3": {
+        "roc_auc": 0.6466603017883755,
+        "pr_auc": 0.3520163466194405,
+        "brier": 0.17134210467338562,
+        "log_loss": 0.5221228003501892,
+        "top10_fail_rate": 0.431438127090301,
+        "top10_lift": 1.8333056210094252,
+        "mean_predicted": 0.24681736528873444,
+        "actual_fail_rate": 0.23533344476015378
+      }
+    },
+    "test": {
+      "baseline_constant": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.23213081591368848,
+        "brier": 0.1791179800449348,
+        "log_loss": 0.5441534839814254,
+        "top10_fail_rate": 0.2580101180438449,
+        "top10_lift": 1.1114858534757355,
+        "mean_predicted": 0.2616584271953518,
+        "actual_fail_rate": 0.23213081591368848
+      },
+      "baseline_history_rule": {
+        "roc_auc": 0.5878076156266467,
+        "pr_auc": 0.28996269706496036,
+        "brier": 0.19000726361006656,
+        "log_loss": 1.2787616613377868,
+        "top10_fail_rate": 0.33220910623946037,
+        "top10_lift": 1.431128844017777,
+        "mean_predicted": 0.17519921721304424,
+        "actual_fail_rate": 0.23213081591368848
+      },
+      "logistic_regression": {
+        "roc_auc": 0.636285231659847,
+        "pr_auc": 0.3348911668492765,
+        "brier": 0.1720204538985897,
+        "log_loss": 0.5236803100240064,
+        "top10_fail_rate": 0.40640809443507586,
+        "top10_lift": 1.7507718345598184,
+        "mean_predicted": 0.23792531123411612,
+        "actual_fail_rate": 0.23213081591368848
+      },
+      "xgboost_depth3": {
+        "roc_auc": 0.6371503937591625,
+        "pr_auc": 0.33337604934271825,
+        "brier": 0.17127081751823425,
+        "log_loss": 0.522116482257843,
+        "top10_fail_rate": 0.38785834738617203,
+        "top10_lift": 1.6708610869243081,
+        "mean_predicted": 0.24510885775089264,
+        "actual_fail_rate": 0.23213081591368848
+      },
+      "logistic_regression_calibrated": {
+        "roc_auc": 0.6349914344727198,
+        "pr_auc": 0.32432388584674615,
+        "brier": 0.17156807918118572,
+        "log_loss": 0.5317633819748077,
+        "top10_fail_rate": 0.3996627318718381,
+        "top10_lift": 1.7217133808741782,
+        "mean_predicted": 0.22978442908390287,
+        "actual_fail_rate": 0.23213081591368848
+      }
+    },
+    "holdout": {
+      "baseline_constant": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.22878514315192158,
+        "brier": 0.17752315422867643,
+        "log_loss": 0.5406827947599749,
+        "top10_fail_rate": 0.24031007751937986,
+        "top10_lift": 1.0503744876467145,
+        "mean_predicted": 0.2616584271953518,
+        "actual_fail_rate": 0.22878514315192158
+      },
+      "baseline_history_rule": {
+        "roc_auc": 0.594154132715968,
+        "pr_auc": 0.2962882810276465,
+        "brier": 0.18507557502593153,
+        "log_loss": 1.1960405443252475,
+        "top10_fail_rate": 0.3669250645994832,
+        "top10_lift": 1.603797604793908,
+        "mean_predicted": 0.171754918533339,
+        "actual_fail_rate": 0.22878514315192158
+      },
+      "logistic_regression": {
+        "roc_auc": 0.6466985027129137,
+        "pr_auc": 0.336000274614943,
+        "brier": 0.16992815150392762,
+        "log_loss": 0.5179069345980765,
+        "top10_fail_rate": 0.39018087855297157,
+        "top10_lift": 1.7054467487597191,
+        "mean_predicted": 0.23561742684480083,
+        "actual_fail_rate": 0.22878514315192158
+      },
+      "xgboost_depth3": {
+        "roc_auc": 0.6445423112743343,
+        "pr_auc": 0.3359110941989088,
+        "brier": 0.16883458197116852,
+        "log_loss": 0.5161178708076477,
+        "top10_fail_rate": 0.3953488372093023,
+        "top10_lift": 1.7280354474187882,
+        "mean_predicted": 0.24393288791179657,
+        "actual_fail_rate": 0.22878514315192158
+      },
+      "logistic_regression_calibrated": {
+        "roc_auc": 0.6463323818968149,
+        "pr_auc": 0.3279145331357369,
+        "brier": 0.16912753644729406,
+        "log_loss": 0.5287425540298236,
+        "top10_fail_rate": 0.39276485788113696,
+        "top10_lift": 1.7167410980892537,
+        "mean_predicted": 0.2255755476787641,
+        "actual_fail_rate": 0.22878514315192158
+      }
+    }
+  },
+  "risk_bands_test": [
+    {
+      "band": "Low",
+      "restaurants": 1642,
+      "actual_fail_rate": 0.13215590742996347
+    },
+    {
+      "band": "Moderate",
+      "restaurants": 1702,
+      "actual_fail_rate": 0.21034077555816685
+    },
+    {
+      "band": "Elevated",
+      "restaurants": 2138,
+      "actual_fail_rate": 0.28811973807296537
+    },
+    {
+      "band": "High",
+      "restaurants": 450,
+      "actual_fail_rate": 0.41333333333333333
+    }
+  ]
+}
