@@ -82,9 +82,9 @@ def main():
         "baseline_history_rule": lambda s: history_rule[s],
     }
 
-    # ---------- Logistic regression ----------
+    # ---------- Logistic regression (try 4 different C-values, keep the best on validate) ----------
     best_lr, best_lr_auc = None, -1
-    for C in [0.01, 0.1, 1.0, 10.0]: # try 4 different C-values and use the best one
+    for C in [0.01, 0.1, 1.0, 10.0]:
         candidate = make_pipeline(
             SimpleImputer(strategy="median"),
             StandardScaler(),
