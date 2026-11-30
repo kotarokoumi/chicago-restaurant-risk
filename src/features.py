@@ -24,7 +24,7 @@ def main():
             ORDER BY MIN(inspection_date)
         """))
 
-        # Export small files for the app
+    
         APP_DATA.mkdir(exist_ok=True)
         con.execute(f"COPY features.current_features TO '{APP_DATA}/current_features.parquet' (FORMAT parquet)")
         con.execute(f"""

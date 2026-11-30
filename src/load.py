@@ -42,7 +42,6 @@ def upsert(con, df: pd.DataFrame) -> tuple[int, int]:
     changed = " OR ".join(f"b.{c} IS DISTINCT FROM t.{c}" for c in NON_KEY)
     set_clause = ", ".join(f"{c} = EXCLUDED.{c}" for c in NON_KEY)
 
-    # 1. De-duplicate the batch
     con.execute("""
         CREATE OR REPLACE TEMP TABLE batch AS
         SELECT DISTINCT ON (inspection_id) *
@@ -51,7 +50,6 @@ def upsert(con, df: pd.DataFrame) -> tuple[int, int]:
         ORDER BY inspection_id
     """)
 
-    # 2. Keep only rows that are new or have changed
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE to_upsert AS
         SELECT b.*, (t.inspection_id IS NULL) AS is_new
@@ -64,7 +62,6 @@ def upsert(con, df: pd.DataFrame) -> tuple[int, int]:
         FROM to_upsert
     """).fetchone()
 
-    # 3. Merge into the main table
     con.execute(f"""
         INSERT INTO raw.inspections ({cols})
         SELECT {cols} FROM to_upsert

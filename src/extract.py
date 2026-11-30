@@ -21,7 +21,7 @@ def fetch_inspections(start_date: str = "2018-07-01") -> pd.DataFrame:
     while True:
         params = {
             "$where": f"inspection_date >= '{start_date}T00:00:00'",
-            "$order": ":id",          # stable ordering for paging
+            "$order": ":id",
             "$limit": PAGE_SIZE,
             "$offset": offset,
         }

@@ -6,7 +6,7 @@ import pandas as pd
 import shap
 
 DEFAULT_ARTIFACT = Path("models/model.joblib")
-MIN_CONTRIBUTION = 0.02   # ignore tiny effects (in log-odds) so the app only lists meaningful factors
+MIN_CONTRIBUTION = 0.02
 
 FEATURE_GROUPS = {
     "avg_prior_violations": "Violation history",
@@ -25,7 +25,6 @@ FEATURE_GROUPS = {
     "days_since_first_inspection": "Establishment profile",
 }
 
-# (text when the group raises risk, text when it lowers risk)
 FACTOR_TEXT = {
     "Violation history": ("Multiple historical violations", "Few historical violations"),
     "Previous inspection outcomes": ("Previous inspection outcomes", "Strong past inspection record"),
@@ -50,7 +49,7 @@ class RiskExplainer:
 
         self.is_linear = not hasattr(self.model, "feature_importances_")
         if self.is_linear:
-            self.prep = self.model[:-1]   # imputer + scaler
+            self.prep = self.model[:-1]
             self.explainer = shap.LinearExplainer(self.model[-1], self.prep.transform(background))
         else:
             self.prep = None
