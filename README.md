@@ -120,15 +120,6 @@ flowchart LR
 - **Duplicated feature logic.** Feature definitions exist in both the training SQL and the "as of today" SQL, and must be kept in sync.
 - **Not causal.** Contributing factors describe what the model associates with risk, not what causes failures.
 
-## Future work
-
-- Fixed lookback-window features (e.g., fails in the last 3 years)
-- Neighborhood and peer features (e.g., recent fail rates of nearby restaurants)
-- Rolling time-based cross-validation for more robust evaluation
-- Monitoring dashboard for pipeline health and prediction drift
-- FastAPI service exposing predictions via a REST API
-- Unit tests for parsing, feature leakage, and training–serving consistency
-
 ---
 
 ## Tech stack
