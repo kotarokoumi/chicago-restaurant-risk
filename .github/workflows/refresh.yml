@@ -2,7 +2,7 @@ name: Refresh data
 
 on:
   schedule:
-    - cron: "00 8 * * 1"  # Mondays at 8:00 AM UTC (2:00 AM Chicago)
+    - cron: "00 8 * * 1"  # Mondays at 8:00 AM UTC (2:00 AM CST)
   workflow_dispatch:        
 
 permissions:
